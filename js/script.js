@@ -74,6 +74,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ─── Software dialog ──────────────────────────────────────────── */
 const SOFTWARE = {
+  fusion: { name: 'Autodesk Fusion', note: 'obrazovna licenca', url: 'https://www.autodesk.com/education/edu-software/overview#FSN' },
   godotwin: { name: 'Godot .NET 4.7.2 (Windows)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_win64.zip&platform=windows.64' },
   godotlinux: { name: 'Godot .NET 4.7.2 (Linux)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_linux_x86_64.zip&platform=linux.64' },
   godotmac: { name: 'Godot .NET 4.7.2 (macOS)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_macos.universal.zip&platform=macos.universal' },
