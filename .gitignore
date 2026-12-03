@@ -4,3 +4,17 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# impeccable runtime material (PRODUCT.md, DESIGN.md, briefs and surfaces stay tracked)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/surfaces/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/critique/
+.impeccable/
+docs/
+
+*.md
+!DESIGN.md
+.assetsignore
