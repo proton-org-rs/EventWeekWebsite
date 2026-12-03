@@ -472,7 +472,7 @@ body { caret-color: var(--blue); }
 }
 .rail__pair { display: grid; gap: 0.2rem; font-size: var(--fs-mono-sm); line-height: 1.35; }
 .rail__pair a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
-.rail__pair a .mono { color: var(--ink-3); }
+.rail__pair a .mono { font-size: var(--fs-mono-sm); color: var(--ink-3); }
 .rail__pair a:hover { color: var(--ink); text-decoration: underline; }
 .rail__pair a:hover .mono { color: inherit; }
 .rail__date { font-size: var(--fs-mono); color: inherit; white-space: nowrap; }
@@ -1054,16 +1054,23 @@ body { caret-color: var(--blue); }
   .cover__copy { grid-column: 1 / -1; }
   .cover__rail { grid-column: 1 / -1; margin-top: clamp(2rem, 5vw, 3rem); }
   .cover__rail .plate { max-width: 22rem; }
-  .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .rail__day:nth-child(4n + 1) { border-inline-start: 0; }
-  .rail__day:nth-child(n + 5) { border-top: 1px solid var(--rule); }
 }
 
+/* Phones: the whole week on one line, seven narrow columns */
 @media (max-width: 560px) {
-  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rail__day:nth-child(n) { border-inline-start: 1px solid var(--rule); }
-  .rail__day:nth-child(2n + 1) { border-inline-start: 0; }
-  .rail__day:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .rail__day > a,
+  .rail__day--pair { padding: 0.55rem 0.15rem 0.5rem; gap: 0.25rem; }
+  .rail__date { font-size: var(--fs-mono-sm); }
+  .rail__pair { gap: 0.05rem; }
+  /* The cell is too narrow for the name; it stays available to screen readers */
+  .rail__pair-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1079,6 +1086,10 @@ body { caret-color: var(--blue); }
   .cover__title { letter-spacing: -0.05em; }
   .prog-index__list a { grid-template-columns: 1.9rem minmax(0, 1fr); }
   .prog-index__date { display: none; }
+  .rail__day > a,
+  .rail__day--pair { padding-inline: 0.15rem; }
+  .rail__date { font-size: 0.625rem; letter-spacing: -0.03em; }
+  .rail__dow { font-size: 0.5625rem; }
 }
 
 /* Wide desks get a wider sheet, not a wider measure */

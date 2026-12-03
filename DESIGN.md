@@ -46,7 +46,7 @@ Rules of the palette:
 - Programme ≥1024px: 17rem sticky index + entries. The index sticks at `top: 5.25rem` under the 3.5rem header.
 - Entries are rules, not boxes: `border-top` + a 1px margin rule at `--entry-num-col` (2.75rem), number in the margin, date above the title, level chip right, spec table under the description.
 - Entry body ≥760px: text column + `clamp(11rem, 22vw, 17rem)` plate; below that, stacked with the plate capped at 21rem.
-- Calendar scale: 7 equal columns ≥901px, 4 at ≤900, 2 at ≤560. A day with two terms (Friday 11.12.) stacks both under one date in the cell.
+- Calendar scale: seven equal columns at every width, so the week always reads as one line; cells tighten padding and type below 560px and again below 380px. A day with two terms (Friday 11.12.) stacks both times under one date in the cell, the session names staying for screen readers only under 560px.
 
 ## Components
 
