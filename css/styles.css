@@ -372,8 +372,9 @@ body { caret-color: var(--blue); }
   font-size: var(--fs-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--danger);
-  border: 1.5px solid currentColor;
+  color: #14161a;
+  background: var(--yellow);
+  border: 1.5px solid #14161a;
   rotate: -2.5deg;
 }
 
@@ -444,22 +445,36 @@ body { caret-color: var(--blue); }
 
 .rail {
   display: grid;
-  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   border-bottom: 1px solid var(--rule-2);
 }
-.rail__day { border-inline-start: 1px solid var(--rule); min-width: 0; }
+.rail__day { border-inline-start: 1px solid var(--rule); min-width: 0; color: var(--ink-2); }
 .rail__day:first-child { border-inline-start: 0; }
-.rail__day a,
-.rail__day--gap {
+.rail__day > a {
   display: grid;
   justify-items: start;
+  align-content: start;
   gap: 0.35rem;
   padding: 0.7rem clamp(0.25rem, 0.6vw, 0.6rem) 0.6rem;
-  color: var(--ink-2);
+  color: inherit;
   text-decoration: none;
   height: 100%;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
-.rail__day a:hover { background: var(--paper-2); color: var(--ink); }
+.rail__day > a:hover { background: var(--paper-2); color: var(--ink); }
+/* A day with two terms stacks them under one date */
+.rail__day--pair {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.7rem clamp(0.25rem, 0.6vw, 0.6rem) 0.6rem;
+}
+.rail__pair { display: grid; gap: 0.2rem; font-size: var(--fs-mono-sm); line-height: 1.35; }
+.rail__pair a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+.rail__pair a .mono { color: var(--ink-3); }
+.rail__pair a:hover { color: var(--ink); text-decoration: underline; }
+.rail__pair a:hover .mono { color: inherit; }
 .rail__date { font-size: var(--fs-mono); color: inherit; white-space: nowrap; }
 .rail__dow { font-size: var(--fs-mono-sm); color: var(--ink-3); }
 .rail__tick {
@@ -473,8 +488,6 @@ body { caret-color: var(--blue); }
 }
 .rail__day.is-current .rail__tick { transform: scaleX(1); background: var(--yellow); }
 .rail__day.is-current .rail__date { color: var(--ink); font-weight: 700; }
-.rail__day--gap .rail__tick { background: transparent; border-inline-start: 1px dashed var(--rule-2); width: 1px; }
-.rail__day--gap .rail__date { color: var(--ink-3); }
 
 /* ─── 6. Plates and figures ────────────────────────────────────── */
 .plate {
@@ -925,8 +938,8 @@ body { caret-color: var(--blue); }
 
 /* ─── 13. Motion ────────────────────────────────────────────────────
    Thesis — the sheet is set once: the pen draws the title-block rule,
-   the display type is exposed from its baseline, the archive stamp is
-   pressed down, the figure is inked inside its frame, the eleven day
+   the display type is exposed from its baseline, the registration stamp
+   is pressed down, the figure is inked inside its frame, the seven day
    ticks stamp in sequence. After that, motion only reports position in
    the document (highlighter sweep, margin rule, tick weight) and
    acknowledges an action (press, dialog, menu).
@@ -1000,10 +1013,6 @@ body { caret-color: var(--blue); }
   .rail__day:nth-child(5)  { --i: 4; }
   .rail__day:nth-child(6)  { --i: 5; }
   .rail__day:nth-child(7)  { --i: 6; }
-  .rail__day:nth-child(8)  { --i: 7; }
-  .rail__day:nth-child(9)  { --i: 8; }
-  .rail__day:nth-child(10) { --i: 9; }
-  .rail__day:nth-child(11) { --i: 10; }
   .rail__day .rail__tick {
     /* backwards, not both: the fill must release when the stamp ends so
        the resting and current widths stay live */
@@ -1045,16 +1054,16 @@ body { caret-color: var(--blue); }
   .cover__copy { grid-column: 1 / -1; }
   .cover__rail { grid-column: 1 / -1; margin-top: clamp(2rem, 5vw, 3rem); }
   .cover__rail .plate { max-width: 22rem; }
-  .rail { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .rail__day:nth-child(6n + 1) { border-inline-start: 0; }
-  .rail__day:nth-child(n + 7) { border-top: 1px solid var(--rule); }
+  .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail__day:nth-child(4n + 1) { border-inline-start: 0; }
+  .rail__day:nth-child(n + 5) { border-top: 1px solid var(--rule); }
 }
 
 @media (max-width: 560px) {
-  .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rail__day:nth-child(n) { border-inline-start: 1px solid var(--rule); }
-  .rail__day:nth-child(4n + 1) { border-inline-start: 0; }
-  .rail__day:nth-child(n + 5) { border-top: 1px solid var(--rule); }
+  .rail__day:nth-child(2n + 1) { border-inline-start: 0; }
+  .rail__day:nth-child(n + 3) { border-top: 1px solid var(--rule); }
 }
 
 @media (max-width: 640px) {

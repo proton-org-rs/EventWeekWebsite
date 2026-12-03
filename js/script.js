@@ -74,14 +74,14 @@ document.addEventListener('keydown', (e) => {
 
 /* ─── Software dialog ──────────────────────────────────────────── */
 const SOFTWARE = {
-  git: { name: 'Git', note: 'verzionisanje', url: 'https://git-scm.com/downloads' },
-  githubdesktop: { name: 'GitHub Desktop', note: 'grafički klijent', url: 'https://desktop.github.com/download/' },
-  godot: { name: 'Godot Engine 4.6.1+', note: 'GDScript', url: 'https://godotengine.org/download/' },
-  hugo: { name: 'Hugo v0.158.0', note: 'static site generator', url: 'https://gohugo.io/installation/' },
-  virtualbox: { name: 'Oracle VirtualBox', note: 'virtualizacija', url: 'https://www.virtualbox.org/wiki/Downloads' },
+  godotwin: { name: 'Godot .NET 4.7.2 (Windows)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_win64.zip&platform=windows.64' },
+  godotlinux: { name: 'Godot .NET 4.7.2 (Linux)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_linux_x86_64.zip&platform=linux.64' },
+  godotmac: { name: 'Godot .NET 4.7.2 (macOS)', note: '.NET izdanje', url: 'https://downloads.godotengine.org/?version=4.7.2&flavor=stable&slug=mono_macos.universal.zip&platform=macos.universal' },
+  vscode: { name: 'Visual Studio Code', note: 'eksterni editor za C#', url: 'https://code.visualstudio.com/' },
+  circuitmaker: { name: 'CircuitMaker', note: 'dizajn štampanih ploča', url: 'https://circuitmaker.com/' },
+  virtualbox: { name: 'Oracle VirtualBox', note: 'virtualizacija', url: 'https://www.virtualbox.org/' },
   kalilinux: { name: 'Kali Linux', note: 'VM image', url: 'https://www.kali.org/get-kali/' },
-  python: { name: 'Python 3.10+', note: 'interpretator', url: 'https://www.python.org/downloads/' },
-  vscode: { name: 'Visual Studio Code', note: 'editor', url: 'https://code.visualstudio.com/download' }
+  git: { name: 'Git', note: 'verzionisanje', url: 'https://git-scm.com/downloads' }
 };
 
 const dialog = document.getElementById('soft-dialog');
@@ -152,7 +152,9 @@ function markCurrent(id) {
     if (on) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   });
-  railCells.forEach((cell, key) => cell.classList.toggle('is-current', key === id));
+  // A day with two terms maps two entries to one cell, so clear first
+  railCells.forEach((cell) => cell.classList.remove('is-current'));
+  railCells.get(id)?.classList.add('is-current');
   entries.forEach((entry) => entry.classList.toggle('is-current', entry.id === id));
 
   // Running head: the clause the reader is in, like a page number

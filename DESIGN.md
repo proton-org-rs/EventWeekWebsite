@@ -18,13 +18,13 @@ Platform: web. Static, no build step.
 | Signal yellow (`--yellow`) | `#f5c133` | `#f5c133` |
 | Yellow wash (`--yellow-soft`) | `rgba(245,193,51,.38)` | `rgba(245,193,51,.28)` |
 | Annotation / link (`--blue`) | `#23407a` | `#9db6e8` |
-| Archive stamp (`--danger`) | `#b3261e` | `#e8726a` |
+| Reserved (`--danger`) | `#b3261e` | `#e8726a` |
 | Focus (`--focus`) | `#23407a` | `#f5c133` |
 
 Rules of the palette:
 
 - Yellow is never text on the ground. It is a fill behind ink (the highlighter, the primary action), or a tick.
-- Blue carries links and annotations only. Red exists for one object: the archive stamp.
+- Blue carries links and annotations only. The status stamp is ink on a yellow fill; red is reserved and unused in this edition.
 - Every text pair was measured per text node (composited backgrounds) at ≥4.5:1 body and ≥3:1 large, in both themes.
 - `color-scheme` is declared per theme; `::selection`, the caret and the scrollbar are themed from the palette.
 
@@ -42,17 +42,17 @@ Rules of the palette:
 ## Layout
 
 - `.sheet` — max 1240px, `--gutter: clamp(1rem, 4vw, 3.5rem)`.
-- Twelve-column cover: copy 1–7, atom plate 9–12; the eleven-day scale spans 12 below both.
+- Twelve-column cover: copy 1–7, atom plate 9–12; the seven-day scale spans 12 below both.
 - Programme ≥1024px: 17rem sticky index + entries. The index sticks at `top: 5.25rem` under the 3.5rem header.
 - Entries are rules, not boxes: `border-top` + a 1px margin rule at `--entry-num-col` (2.75rem), number in the margin, date above the title, level chip right, spec table under the description.
 - Entry body ≥760px: text column + `clamp(11rem, 22vw, 17rem)` plate; below that, stacked with the plate capped at 21rem.
-- Calendar scale: 11 equal columns ≥901px, 6 at ≤900, 4 at ≤560. The 1 April gap is a dashed tick, labelled "bez termina".
+- Calendar scale: 7 equal columns ≥901px, 4 at ≤900, 2 at ≤560. A day with two terms (Friday 11.12.) stacks both under one date in the cell.
 
 ## Components
 
 - **Title block** — definition grid (`Predmet` / `Dokument` / `Period`), mono, `max-content` label column, strong rule beneath.
-- **Stamp** — mono, tracked, `--danger`, 1.5px border, `rotate: -2.5deg`, placed with the archive status line (never above a heading).
-- **Entry** — `article`; `h3` title; spec `dl` rows Mesto / Tip / Softver / Prijava; apparatus names and versions inline, download links behind the dialog.
+- **Stamp** — mono, tracked, ink on `--yellow`, 1.5px ink border, `rotate: -2.5deg`, placed with the registration status line (never above a heading).
+- **Entry** — `article`; `h3` title; spec `dl` rows Mesto / Tip / Softver / Potrebno / Prijava / Kotizacija, only where they apply; apparatus names and versions inline, download links behind the dialog.
 - **Plate** — 1px frame, 3:2 locked art area, ruled caption `Slika N — …`.
 - **Notes** — one lead statement at display scale plus three staggered columns separated by rules.
 - **Dialog** — native `<dialog>` + `showModal()`: focus moves in, background inert, Tab contained, Escape and backdrop close, focus restored. Closed dialog is `display:none`, so its links never enter the tab order.
@@ -62,9 +62,9 @@ Rules of the palette:
 
 **Thesis: the sheet is set once.** One authored sequence on load, then motion only reports position and acknowledges action. Everything is CSS; there are no scroll listeners, no third-party libraries, no scroll-linked timelines.
 
-*The sequence* (60–1100 ms): the pen draws the title-block rule (`pen-draw`, scaleX from the left) while the block rises; `Event` and `Week` are exposed from the baseline upward (`type-set`: the clip window's top edge climbs from the box bottom, so glyphs rise rather than lose their feet); the atom plate is inked left-to-right inside its frame (`ink-in`); the ARHIVIRANO stamp presses down from above (`stamp-press`: scale 1.32→1 plus a translate settle); the eleven calendar ticks stamp in a 34 ms cascade (`tick-stamp`). Reading copy lands first — title by ~420 ms, hook by ~580 ms — and the stamp and ticks, which are ornament, arrive after it.
+*The sequence* (60–1100 ms): the pen draws the title-block rule (`pen-draw`, scaleX from the left) while the block rises; `Event` and `Week` are exposed from the baseline upward (`type-set`: the clip window's top edge climbs from the box bottom, so glyphs rise rather than lose their feet); the atom plate is inked left-to-right inside its frame (`ink-in`); the PRIJAVE OTVORENE stamp presses down from above (`stamp-press`: scale 1.32→1 plus a translate settle); the seven calendar ticks stamp in a 34 ms cascade (`tick-stamp`). Reading copy lands first — title by ~420 ms, hook by ~580 ms — and the stamp and ticks, which are ornament, arrive after it.
 
-*Continuity:* the header carries a running head — `EW-2026 / 01 · NN` — whose clause number follows the entry being read, the way a page number does, so position in the document is legible at every scroll position. The programme-index highlighter sweeps between rows as a `scaleX` from the left; the entry being read turns its margin rule yellow; and when the cover is still on screen its calendar tick thickens (`scaleX(0.3333)` → `1`, never `width`). The tick's entrance animation uses `backwards` fill so it releases when the stamp ends and the resting/current widths stay live.
+*Continuity:* the header carries a running head — `EW-2026 / 02 · NN` — whose clause number follows the entry being read, the way a page number does, so position in the document is legible at every scroll position. The programme-index highlighter sweeps between rows as a `scaleX` from the left; the entry being read turns its margin rule yellow; and when the cover is still on screen its calendar tick thickens (`scaleX(0.3333)` → `1`, never `width`). The tick's entrance animation uses `backwards` fill so it releases when the stamp ends and the resting/current widths stay live.
 
 *Feedback:* the primary action presses 1 px and darkens instead of lifting; the software disclosure solidifies its dashed underline; the dialog rises 8 px and fades over 230 ms (`cubic-bezier(.16,1,.3,1)`) with the backdrop in lockstep, dismissing over 150 ms; the mobile menu uncovers by `clip-path` from its top edge over 200 ms — the panel is opaque from frame zero, so the page never reads through it.
 
