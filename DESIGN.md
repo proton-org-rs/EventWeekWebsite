@@ -42,7 +42,7 @@ Rules of the palette:
 ## Layout
 
 - `.sheet` — max 1240px, `--gutter: clamp(1rem, 4vw, 3.5rem)`.
-- Twelve-column cover: copy 1–7, atom plate 9–12; the seven-day scale spans 12 below both.
+- Twelve-column cover: copy 1–7, atom plate 8–12; the seven-day scale spans 12 below both. The cover plate is the one square plate on the page (`aspect-ratio: 1/1`), so the turning atom can fill the frame.
 - Programme ≥1024px: 17rem sticky index + entries. The index sticks at `top: 5.25rem` under the 3.5rem header.
 - Entries are rules, not boxes: `border-top` + a 1px margin rule at `--entry-num-col` (2.75rem), number in the margin, date above the title, level chip right, spec table under the description.
 - Entry body ≥760px: text column + `clamp(11rem, 22vw, 17rem)` plate; below that, stacked with the plate capped at 21rem.
@@ -53,14 +53,14 @@ Rules of the palette:
 - **Title block** — definition grid (`Predmet` / `Dokument` / `Period`), mono, `max-content` label column, strong rule beneath.
 - **Stamp** — mono, tracked, ink on `--yellow`, 1.5px ink border, `rotate: -2.5deg`, placed with the registration status line (never above a heading).
 - **Entry** — `article`; `h3` title; spec `dl` rows Mesto / Tip / Softver / Potrebno / Prijava / Kotizacija, only where they apply; apparatus names and versions inline, download links behind the dialog.
-- **Plate** — 1px frame, 3:2 locked art area, ruled caption `Slika N — …`.
+- **Plate** — 1px frame, 3:2 locked art area (the cover plate 1:1), ruled caption `Slika N — …` where one is used.
 - **Notes** — one lead statement at display scale plus three staggered columns separated by rules.
 - **Dialog** — native `<dialog>` + `showModal()`: focus moves in, background inert, Tab contained, Escape and backdrop close, focus restored. Closed dialog is `display:none`, so its links never enter the tab order.
 - **Menu** — native `<details>`/`<summary>`; opens without JavaScript; Escape and outside click close it.
 
 ## Motion
 
-**Thesis: the sheet is set once.** One authored sequence on load, then motion only reports position and acknowledges action. Everything is CSS; there are no scroll listeners, no third-party libraries, no scroll-linked timelines.
+**Thesis: the sheet is set once, then one figure keeps turning.** One authored sequence on load, then motion reports position, acknowledges action, and leaves the cover atom alive. Everything is CSS; there are no scroll listeners, no third-party libraries, no scroll-linked timelines.
 
 *The sequence* (60–1100 ms): the pen draws the title-block rule (`pen-draw`, scaleX from the left) while the block rises; `Event` and `Week` are exposed from the baseline upward (`type-set`: the clip window's top edge climbs from the box bottom, so glyphs rise rather than lose their feet); the atom plate is inked left-to-right inside its frame (`ink-in`); the PRIJAVE OTVORENE stamp presses down from above (`stamp-press`: scale 1.32→1 plus a translate settle); the seven calendar ticks stamp in a 34 ms cascade (`tick-stamp`). Reading copy lands first — title by ~420 ms, hook by ~580 ms — and the stamp and ticks, which are ornament, arrive after it.
 
@@ -70,7 +70,9 @@ Rules of the palette:
 
 *Reveal:* each entry's top rule draws once and its plate settles 12 px + 0.5→1 opacity, triggered once per entry by IntersectionObserver (not a scroll timeline). With JavaScript off everything renders in its final state.
 
-*Budget:* `transform`, `opacity` and `clip-path`; `translate`/`scale` where they avoid fighting `rotate`. No `will-change`, no `backdrop-filter`, no infinite animation, no animation left running at rest. `prefers-reduced-motion: reduce` removes every entrance and scroll reveal and zeroes transitions (including `::backdrop`), leaving instant state changes and full legibility.
+*The one living figure:* once the ink-in has laid the cover plate down, the orbit group turns at `360deg / 44s` linear (`atom-spin`) around the viewBox centre and the yellow core breathes between 1 and 1.18 over 6 s (`core-pulse`). The figure has three-fold symmetry, so the turn reads as a slow gyroscope rather than a load spinner. Everything else comes to rest.
+
+*Budget:* `transform`, `opacity` and `clip-path`; `translate`/`scale` where they avoid fighting `rotate`. No `will-change`, no `backdrop-filter`, no perpetual loop except the cover atom, no other animation left running at rest. `prefers-reduced-motion: reduce` removes every entrance and scroll reveal, stops the atom dead and zeroes transitions (including `::backdrop`), leaving instant state changes and full legibility.
 
 Motion evidence lives in `.impeccable/review/motion/` (`load/`, `menu/`, `normal/`, `reduced/`, and the reduced variants), captured with `impeccable motion-capture` for interaction states.
 
@@ -87,5 +89,5 @@ No photography exists yet. Each plate carries an authored line-work figure in on
 - No kicker or eyebrow above a heading; a heading carries its own weight.
 - Nothing on the page may depend on JavaScript or a third-party library to be read.
 - No invented photographs, counts, testimonials, outcomes or prizes.
-- Motion stays in the vocabulary above: a pen drawing a rule, type exposed from its baseline, a stamp pressed, ink laid into a frame, a highlighter swept, a tick stamped. No lift-on-hover, no parallax layers, no scroll-linked timelines, no perpetual loops.
+- Motion stays in the vocabulary above: a pen drawing a rule, type exposed from its baseline, a stamp pressed, ink laid into a frame, a highlighter swept, a tick stamped, and the cover atom turning. No lift-on-hover, no parallax layers, no scroll-linked timelines, no perpetual loop other than the cover atom.
 - Anything animated must be visible in its final state when JavaScript is off or `prefers-reduced-motion: reduce` is set.

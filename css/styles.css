@@ -340,7 +340,30 @@ body { caret-color: var(--blue); }
 }
 
 .cover__copy { grid-column: 1 / span 7; min-width: 0; }
-.cover__rail { grid-column: 9 / span 4; min-width: 0; }
+.cover__rail { grid-column: 8 / span 5; min-width: 0; }
+
+/* The cover figure sits in a square frame so the turning atom can fill it */
+.plate--cover .plate__art { aspect-ratio: 1 / 1; }
+
+/* The hero figure: the orbits turn, the core breathes */
+.cover-atom__orbits {
+  transform-box: view-box;
+  transform-origin: 120px 100px;
+  animation: atom-spin 44s linear infinite;
+}
+.cover-atom__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: core-pulse 6s var(--ease) infinite;
+}
+@keyframes atom-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes core-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
 
 .titleblock {
   position: relative;
@@ -940,8 +963,10 @@ body { caret-color: var(--blue); }
    Thesis — the sheet is set once: the pen draws the title-block rule,
    the display type is exposed from its baseline, the registration stamp
    is pressed down, the figure is inked inside its frame, the seven day
-   ticks stamp in sequence. After that, motion only reports position in
-   the document (highlighter sweep, margin rule, tick weight) and
+   ticks stamp in sequence. After that, the only thing that keeps moving
+   is the hero atom on the cover — its orbits turn and its core breathes,
+   so the figure holds the eye. Everything else reports position in the
+   document (highlighter sweep, margin rule, tick weight) and
    acknowledges an action (press, dialog, menu).
    Only transform, opacity and clip-path animate; no scroll handlers.
    ────────────────────────────────────────────────────────────────── */
@@ -1043,13 +1068,11 @@ body { caret-color: var(--blue); }
   .entry::after { transform: none; }
   .soft-dialog:not([open]) { transform: none; }
   .menu:not([open]) .menu__inner { transform: none; }
+  .cover-atom__orbits,
+  .cover-atom__dot { animation: none !important; }
 }
 
 /* ─── 14. Narrow-view adjustments ──────────────────────────────── */
-@media (max-width: 1080px) {
-  .cover__rail { grid-column: 8 / span 5; }
-}
-
 @media (max-width: 900px) {
   .cover__copy { grid-column: 1 / -1; }
   .cover__rail { grid-column: 1 / -1; margin-top: clamp(2rem, 5vw, 3rem); }
