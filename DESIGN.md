@@ -52,7 +52,7 @@ Rules of the palette:
 
 - **Title block** — definition grid (`Predmet` / `Dokument` / `Period`), mono, `max-content` label column, strong rule beneath.
 - **Stamp** — mono, tracked, ink on `--yellow`, 1.5px ink border, `rotate: -2.5deg`, placed with the registration status line (never above a heading).
-- **Entry** — `article`; `h3` title; spec `dl` rows Mesto / Tip / Softver / Potrebno / Prijava / Kotizacija, only where they apply; apparatus names and versions inline, download links behind the dialog.
+- **Entry** — `article`; `h3` title; spec `dl` rows Mesto / Tip / Softver / Potrebno / Prijava / Kotizacija, only where they apply; apparatus names and versions inline, download links behind the dialog. The Prijava row carries the entry's one action: `Prijavi se` as a button — mono uppercase ink on `--yellow`, 1px ink border, arrow after the label — while every other spec value stays a plain link.
 - **Plate** — 1px frame, 3:2 locked art area (the cover plate 1:1), ruled caption `Slika N — …` where one is used.
 - **Notes** — one lead statement at display scale plus three staggered columns separated by rules.
 - **Dialog** — native `<dialog>` + `showModal()`: focus moves in, background inert, Tab contained, Escape and backdrop close, focus restored. Closed dialog is `display:none`, so its links never enter the tab order.
