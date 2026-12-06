@@ -737,6 +737,28 @@ body { caret-color: var(--blue); }
   box-decoration-break: clone;
 }
 
+/* Prijava is the one action in the specs list: ink on the signal yellow */
+.specs dd a.btn-signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.9rem;
+  background: var(--yellow);
+  color: #14161a;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #14161a;
+  transition: background-color 140ms var(--ease), translate 140ms var(--ease);
+}
+.specs dd a.btn-signup::after { content: "\2192"; }
+.specs dd a.btn-signup:hover { background: #ffd166; color: #14161a; text-decoration: none; }
+.specs dd a.btn-signup:active { background: #e7b32a; translate: 0 1px; }
+
 @media (min-width: 760px) {
   .entry__body { grid-template-columns: minmax(0, 1fr) clamp(11rem, 22vw, 17rem); align-items: start; }
 }
