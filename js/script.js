@@ -81,7 +81,7 @@ const SOFTWARE = {
   vscode: { name: 'Visual Studio Code', note: 'eksterni editor za C#', url: 'https://code.visualstudio.com/' },
   circuitmaker: { name: 'CircuitMaker', note: 'dizajn štampanih ploča', url: 'https://circuitmaker.com/' },
   virtualbox: { name: 'Oracle VirtualBox', note: 'virtualizacija', url: 'https://www.virtualbox.org/' },
-  kalilinux: { name: 'Kali Linux', note: 'VM image', url: 'https://www.kali.org/get-kali/' },
+  linux: { name: 'Linux', note: 'VM image', url: 'https://drive.google.com/drive/folders/1-_o9LrvxNH747ZDG5OS3T-5tLGAQ8uC_?usp=sharing' },
   git: { name: 'Git', note: 'verzionisanje', url: 'https://git-scm.com/downloads' }
 };
 
